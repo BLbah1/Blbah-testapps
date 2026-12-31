@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back by Sunset</title>
+<meta name="claude:search" content="Back by Sunset is a short 3D browser game after Leo Tolstoy's story How Much Land Does a Man Need. You are a farmer: walk in a loop around land, get home before the sun goes down, and everything inside is yours. Five days, a goat, a greedy innkeeper, two endings. Works with keyboard, mouse, touch and gamepad, with sound effects and no music. Under the game: eight classic short stories, each with an honest short critique.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage">
+  <canvas id="cv" aria-label="The game. You are Pahom, a farmer. Run in a loop around land and come home before sunset to make it yours."></canvas>
+  <div class="corner"><button type="button" id="b-menu">Days</button><button type="button" id="b-sound">Sound: on</button><button type="button" id="b-full">Full screen</button></div>
+  <div id="hud" hidden>
+    <svg id="arc" viewBox="0 0 300 84" aria-hidden="true"><path class="sky" d="M20 74A130 62 0 0 1 280 74" pathLength="100"/><path class="need" id="need" d="M280 74A130 62 0 0 0 20 74" pathLength="100"/><path class="ground" d="M4 76H296"/><circle id="orb" r="10"/></svg>
+    <div id="land"><p><b id="m2">391</b> m&sup2;</p><p id="plus"></p><ul id="feed"></ul></div>
+    <canvas id="map" width="320" height="320" aria-hidden="true"></canvas>
+    <div id="low"><div id="say" hidden><span></span><p></p></div><p id="tip" hidden></p><div id="left"></div><div id="breath"><i></i></div></div>
+    <div id="stick"><div id="knob"></div></div><button type="button" id="push">RUN</button>
+  </div>
+  <div id="meh" aria-hidden="true">Meh.</div>
+  <div id="big"><b></b><span></span></div>
+  <div id="place"><p id="day"></p><p id="pname"></p></div>
+  <div id="card"><span id="who"></span><p id="words"></p></div>
+  <div class="sheet" id="menu">
+    <h1>Back by Sunset</h1>
+    <p class="rule">All the land you can walk around in one day is yours. Just be back before the sun goes down.</p>
+    <div class="go"><button type="button" class="big" id="resume" hidden>Keep walking</button><button type="button" class="big" id="first" data-go="1">Start</button><a class="more" href="#stories">The stories I read</a></div>
+    <div class="from"><span>Skip to</span><button type="button" data-go="2">Good neighbours</button><button type="button" data-go="3">Beyond the river</button><button type="button" data-go="4">The innkeeper</button><button type="button" data-go="5">The last day</button></div>
+    <p class="how keys">W A S D or arrows to walk, hold space to run. Holding the mouse and pulling works too, and so does a gamepad.</p>
+    <p class="how thumbs">Drag anywhere to walk. Hold RUN to go faster.</p>
+    <p class="how">After Leo Tolstoy&rsquo;s story &ldquo;How Much Land Does a Man Need?&rdquo;, 1886</p>
+  </div>
+  <div class="sheet" id="night" hidden><div id="book"></div></div>
+  <div class="sheet" id="done" hidden><div id="end"></div></div>
+  <div id="nogl" hidden><p>This needs 3D graphics, and this browser has them switched off. Try another browser or device.</p></div>
+</section>
+<section id="stories">
+  <header><h2>Eight stories I read for this</h2><p>I read them the way you asked: as somebody who just wants a good story. Play first if you can, because the first one gives away the ending.</p></header>
+  <article class="mine">
+    <img src="pics/walk.webp" width="720" height="832" loading="lazy" alt="Pahom crossing a field of red poppies in the evening. On a hill far away, tiny men wait for him. The line he dug comes down the hill.">
+    <div><h3>How Much Land Does a Man Need?</h3><p class="by">Leo Tolstoy, 1886. The one I walked around.</p>
+    <p>A farmer is told he can have all the land he can walk around in one day, as long as he is back before sunset. He goes too far, runs for his life, makes it back, and drops dead. They bury him in six feet of it.</p>
+    <p><b>What got me:</b> the ending answers the title. I knew the exact moment I would have turned back, and I knew he wouldn&rsquo;t.</p>
+    <p><b>Where it lost me:</b> the middle is him moving house again and again, and the story forgets his wife. In the game she gets the good lines.</p>
+    <p><b>As a game:</b> the walk already is one. One rule, a clock everybody can see, and your own greed does the damage.</p></div>
+  </article>
+  <div class="rest">
+    <article><h3>The Shoes of Abu al-Qasim al-Tanburi</h3><p class="by">Old Arab tale, written down by Ibn Hijja al-Hamawi. Second place.</p><p>A rich miser in Baghdad finally throws away his terrible shoes. They keep coming back, and every time they cost him more, until he asks a judge to write that he and the shoes are not related.</p><p><b>What got me:</b> that last scene. A man divorcing his shoes.</p><p><b>Where it lost me:</b> it&rsquo;s the same joke four times, and he never gets to choose anything.</p><p><b>As a game:</b> you&rsquo;d be the shoes, trying to get home. Funny, but the best part is a paper.</p></article>
+    <article><h3>The Stone-Cutter</h3><p class="by">Multatuli, 1860. Retold by Andrew Lang, 1903. Third place.</p><p>A stone-cutter wishes to be a prince, then the sun, then a cloud, then a mountain. Then the mountain feels somebody chipping at its feet.</p><p><b>What got me:</b> it closes like a circle, and I saw it one second before he did.</p><p><b>Where it lost me:</b> the lesson is &ldquo;stay what you are&rdquo;, and there is nobody else in it to care about.</p><p><b>As a game:</b> every level you become the thing that just beat you. Strong, but it needs a new story.</p></article>
+    <article><h3>The Ruined Man and the Dream</h3><p class="by">One Thousand and One Nights</p><p>A man in Baghdad dreams that his fortune is in Cairo. He goes, gets arrested, and the officer laughs at him: he dreamed of a treasure too, under a house in Baghdad. It is the man&rsquo;s own house.</p><p><b>What got me:</b> only the person laughing at him could tell him.</p><p><b>Where it lost me:</b> it&rsquo;s over in one page, and all of it is luck.</p><p><b>As a game:</b> one great twist at the end of a long walk. It works once.</p></article>
+    <article><h3>A Descent into the Maelstr&ouml;m</h3><p class="by">Edgar Allan Poe, 1841</p><p>A fisherman is sucked into a giant whirlpool. He notices which things sink slowest, ties himself to a barrel, and jumps.</p><p><b>What got me:</b> he lives because he got curious while everybody else was afraid.</p><p><b>Where it lost me:</b> pages of measurements first, and he&rsquo;s the one telling it, so you know he survives.</p><p><b>As a game:</b> one amazing level, not a whole game.</p></article>
+    <article><h3>The Merchant and the Parrot</h3><p class="by">Rumi, 13th century</p><p>A caged parrot asks her owner to tell the wild parrots about her. He does, and one of them drops dead. He comes home and tells her, and she drops dead too. He throws her out, and she flies away.</p><p><b>What got me:</b> it was a message, and he carried it without knowing.</p><p><b>Where it lost me:</b> the poem keeps stopping to teach you something.</p><p><b>As a game:</b> the best trick of the eight, but it&rsquo;s one trick.</p></article>
+    <article><h3>The Necklace</h3><p class="by">Guy de Maupassant, 1884</p><p>A woman borrows a diamond necklace for one night, loses it, and works ten years to pay for a new one. The first one was fake.</p><p><b>What got me:</b> the last line. It hurts.</p><p><b>Where it lost me:</b> one honest sentence would have saved her ten years, and I kept waiting for her to say it.</p><p><b>As a game:</b> the loop would be the punishment.</p></article>
+    <article><h3>The Ransom of Red Chief</h3><p class="by">O. Henry, 1907</p><p>Two men kidnap a boy. He has the time of his life, and in the end they pay his father to take him back.</p><p><b>What got me:</b> the funniest of the eight.</p><p><b>Where it lost me:</b> it&rsquo;s one joke that gets louder.</p><p><b>As a game:</b> running away from the boy would be great fun, but it&rsquo;s still a kidnapped child.</p></article>
+  </div>
+  <div class="halves">
+    <div><img src="pics/road.webp" width="1040" height="637" loading="lazy" alt="A man with yellow eyes, a wide hat and a crooked stick, standing in the wheat at night."><h2>What&rsquo;s Tolstoy&rsquo;s</h2><p>The rule and the spade. The thousand roubles on the fur cap. The innkeeper who wants the same land. The dream where the chief, the trader and the man from the road are one man. Throwing away the coat, the boots, the flask and the cap, but never the spade. The sun you can still see from the hilltop.</p></div>
+    <div><img src="pics/goat.webp" width="1040" height="637" loading="lazy" alt="Pahom riding a horse with the goat standing sideways behind him, looking bored."><h2>What&rsquo;s mine</h2><p>The goat. Fencing in your neighbours. The jokes. And one more way for the last day to end, because in a game you should be allowed to turn back.</p></div>
+  </div>
+  <p class="near">Walking around land to own it already exists as a quick game against other people, Paper.io for example. I didn&rsquo;t find one that uses it to tell a story.</p>
+  <div class="go"><button type="button" class="big" data-play="1">Play from the start</button><button type="button" class="big quiet" data-play="5">Play the last day</button></div>
+</section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

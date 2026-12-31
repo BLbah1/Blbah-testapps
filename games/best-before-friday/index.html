@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Best Before Friday</title>
+<meta name="claude:search" content="Playable 3D game prototype: you are a shopping cart with a bad wheel, a crab rides in your baby seat, and you collect a train of stray carts, break through barriers priced in carts, and roll 950 km to the sea. Four places open from a menu (car park, road, dry river, mountain road and beach). Below it, a short pitch: the game loop, seven stops, the story, open worries and the closest games. Sound effects only, no music.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage">
+  <canvas id="cv" aria-label="The game. You steer a shopping cart with a crab in its child seat. Roll past loose carts to pick them up."></canvas>
+  <div class="corner"><button type="button" id="b-menu">Places</button><button type="button" id="b-sound">Sound: on</button><button type="button" id="b-full">Full screen</button></div>
+  <div id="hud" hidden>
+    <div id="slip"><div class="sum"><div><b id="count">1</b><span id="cw">cart</span></div><div><b><span id="km">950</span> km</b>to the sea</div></div><div id="lines"></div></div>
+    <div id="pips"></div><p id="tip"></p><div id="stick"><div id="knob"></div></div><button type="button" id="push">PUSH</button>
+  </div>
+  <div id="place"><p id="day"></p><p id="pname"></p></div>
+  <div id="card"><span id="who"></span><p id="words"></p></div>
+  <div class="sheet" id="menu">
+    <h1 class="label"><span>Best before</span><strong>Friday</strong></h1>
+    <p>A crab from the fish counter. A shopping cart with a bad wheel. 950 km to the sea.</p>
+    <div class="go"><button type="button" class="big" id="resume" hidden>Keep rolling</button><button type="button" class="big" id="first" data-go="0">Start</button><a class="more" href="#loop">The idea, below</a></div>
+    <div class="from"><button type="button" data-go="1">The road out<small>948 km</small></button><button type="button" data-go="2">The dry river<small>610 km</small></button><button type="button" data-go="3">The mountain road<small>60 km</small></button></div>
+    <p class="how keys">W A S D or arrows to roll, space to push. Holding the mouse and pulling works too, and so does a gamepad.</p>
+    <p class="how thumbs">Drag anywhere to roll. Tap PUSH for speed.</p>
+  </div>
+  <div class="sheet" id="done" hidden><div class="label"><span>Best after</span><strong>Friday</strong></div><div id="bill"></div><div class="go"><button type="button" class="big" id="again">Play again</button><a class="big" href="#loop">The idea</a></div></div>
+  <div id="nogl" hidden><p>This needs 3D graphics, and this browser has them switched off. Try another browser or device.</p></div>
+</section>
+<section class="loop" id="loop">
+  <h2>The loop</h2>
+  <p class="lead">Something is always in your way, and it has a price in carts.</p>
+  <ol class="ring">
+    <li class="c1"><div><h3>It costs 18 carts</h3><p>You can see the price from far away. You don&rsquo;t have enough yet.</p></div><img src="img/price.webp" width="1360" height="850" alt="A short line of carts on a road before sunrise. Road works ahead carry a yellow price tag: 18 carts." loading="lazy"></li>
+    <li class="c2"><div><h3>So you go looking</h3><p>Roll past a loose cart and it hooks onto your tail. More carts, more speed.</p></div><img src="img/find.webp" width="1360" height="850" alt="A long curved line of carts in a yellow desert, with loose carts waiting further away." loading="lazy"></li>
+    <li class="c3"><img src="img/smash.webp" width="1360" height="850" alt="The line of carts bursts through the road works. Red and white pieces fly everywhere." loading="lazy"><div><h3>You come back with enough</h3><p>What stopped you a minute ago is in pieces, and you&rsquo;re still rolling.</p></div></li>
+    <li class="c4"><img src="img/camp.webp" width="1360" height="850" alt="Night. The carts are parked in a circle around a fire, with the crab in the middle." loading="lazy"><div><h3>At night, they talk</h3><p>One of them tells you the best thing it ever carried. In the morning, the road goes on.</p></div><p class="burst">The next price is bigger</p></li>
+  </ol>
+  <p class="two">There are only two numbers in the game. The carts behind you go from 1 to about 130, and you can turn around and see every one of them. The road to the sea goes from 950 km to 0.</p>
+</section>
+
+<section class="road" id="road">
+  <h2>Seven stops, and somebody new at each one</h2>
+  <p class="lead">This is what should keep it from repeating. The price goes up, the place changes, and whoever joins you changes how you move.</p>
+  <div class="shelf">
+    <figure><img src="img/barrow.webp" width="1360" height="850" alt="The crab at the front of the line. The cart behind him is a green wheelbarrow with one fat tyre." loading="lazy"><figcaption>The wheelbarrow, for soft sand</figcaption></figure>
+    <figure><img src="img/fly.webp" width="1360" height="850" alt="The whole line of carts gliding down over the coast under one red and white parasol, with the sea ahead." loading="lazy"><figcaption>The juice cart&rsquo;s parasol, for long jumps</figcaption></figure>
+  </div>
+  <ol class="receipt">
+    <li><b class="k">950 km</b><b class="p">5 carts</b><div><h3>The car park</h3><p>You learn to hook carts and to push.</p></div><button type="button" data-play="0">Play it</button></li>
+    <li><b class="k">948 km</b><b class="p">18 carts</b><div><h3>The road out</h3><p><strong>The crab&rsquo;s claws.</strong> He cuts chained carts free. A man on a small tractor starts taking them back, from your tail.</p></div><button type="button" data-play="1">Play it</button></li>
+    <li><b class="k">780 km</b><b class="p">30 carts</b><div><h3>The truck stop</h3><p><strong>The office chair.</strong> Now you can spin on the spot, and your tail swings round and flattens things.</p></div></li>
+    <li><b class="k">610 km</b><b class="p">40 carts</b><div><h3>The dry river</h3><p><strong>The wheelbarrow.</strong> Its fat wheel carries all of you over soft sand. 26 old carts have been stuck here since 2009.</p></div><button type="button" data-play="2">Play it</button></li>
+    <li><b class="k">430 km</b><b class="p">60 carts</b><div><h3>The river comes back</h3><p><strong>The ice cream freezer.</strong> Water freezes under it, so you can cross. It rains, and the old carts are scared.</p></div></li>
+    <li><b class="k">300 km</b><b class="p">80 carts</b><div><h3>The crater</h3><p><strong>The ride-on mower.</strong> It has an engine, so you go fast enough to ride around the walls.</p></div></li>
+    <li><b class="k">60 km</b><b class="p">100 carts</b><div><h3>The mountain road</h3><p><strong>The juice cart.</strong> Jump off something high and its parasol opens.</p></div><button type="button" data-play="3">Play it</button></li>
+    <li class="sum2"><b class="k">0 km</b><div><h3>The sea</h3><p>About two hours in total. The four stops you can play are cut down to a minute or two each.</p></div></li>
+  </ol>
+</section>
+
+<section class="tale" id="story">
+  <img src="img/beach.webp" width="1360" height="850" alt="Sunset. The long line of carts rolls over the sand towards the sea." loading="lazy">
+  <div><h2>The story</h2>
+  <p>You are the cart nobody picks. Your wheel pulls to the left, and the only word you have is <em>squeak</em>.</p>
+  <p>A crab climbs out of the fish counter and lands in your baby seat. His sticker says best before Friday. He would like to be in the sea by then.</p>
+  <p>Every night he asks the other carts the same question: what&rsquo;s the best thing you ever carried? A wedding cake. Twins. A baby, two days old. Then he asks you, and you have no answer.</p>
+  <p>The answer is at the sea. Play the last stop and you&rsquo;re there in about two minutes.</p></div>
+</section>
+
+<section class="small" id="small-print">
+  <h2>The small print</h2>
+  <div class="cols">
+    <div><h3>What I&rsquo;m not sure about</h3><p>Nobody can lose. The cart man takes a few carts and that&rsquo;s all, so it may need something worse than him.</p><p>Picking up carts gets old if a stop has nobody new in it. Any stop like that should be cut.</p><p>The words are a first draft. The real story is its own project.</p></div>
+    <div><h3>The closest games</h3><p>Katamari Damacy also grows by picking things up. Herdling has you lead a herd over the mountains.</p><p>I found games where you push shopping carts, race them or collect them as a job. I didn&rsquo;t find one where you are the cart.</p></div>
+    <div><h3>Real things behind it</h3><p>More than <a href="https://warwick.ac.uk/fac/sci/wmg/news-and-events/news/the-environmental-toll-of-abandoning-a-shopping-trolley/">520,000 shopping carts</a> are reported abandoned in the UK every year.</p><p>An artist sorted stray carts into types and made <a href="https://www.citylab.com/design/2016/01/a-look-back-at-the-greatest-and-only-stray-shopping-cart-identification-guide-ever-made/426981/">a field guide</a>, like the ones for birds.</p><p>The road is Riyadh to Jeddah, <a href="https://houseofsaud.com/riyadh-to-jeddah-road-trip/">about 950 km</a>, with Al Hada as the mountain road.</p></div>
+  </div>
+</section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

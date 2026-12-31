@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow News Day</title>
+<meta name="claude:search" content="Slow News Day: one playable idea for a reverse tower defense game about multiplying to absurd numbers. You are the tumbleweed in a western town where nothing happens. Hold to blow, let go to slam, and every hard landing makes more of you. The town builds more of whatever stopped you, and you learn to multiply with it. Playable streets, stacking items, the Daily Nothing newspaper, a camel, the five places of a two hour game, the story as front pages, the ending, true facts, worries and closest games. No music, only sound effects.">
+<link rel="preload" href="fonts/slab.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="top">
+  <div class="wrap">
+    <header><h1>Slow News Day</h1><p>You know the tumbleweed that rolls past when nothing is happening? You’re the tumbleweed.</p></header>
+    <div id="stage">
+      <canvas id="cv" tabindex="0" aria-label="The game. Hold to blow the tumbleweeds up and along the street, let go to slam them into the ground. Every hard landing makes more of them."></canvas>
+      <div id="tag"></div><p id="hint"></p>
+      <div class="paper" id="paper" role="dialog" aria-label="The Daily Nothing" hidden>
+        <div class="plate"><b>The Daily Nothing</b><span id="p-day"></span></div>
+        <div class="p-num" id="p-num"></div><h2 id="p-head"></h2><p id="p-deck"></p>
+        <div id="p-lost"><p><b>Lost property.</b>One of these is stuck in your branches now. Choose which.</p><div id="p-ads"></div></div>
+        <button type="button" id="p-go"></button>
+      </div>
+    </div>
+    <div class="bar"><button type="button" id="b-mute">Sound: on</button><button type="button" id="b-full">Full screen</button><button type="button" id="b-over">Start over</button><p id="b-best" hidden></p></div>
+    <p class="say">This is tower defense from the other side: they build, you roll through. Hold anywhere on the street, or hold the space bar. The first five streets take three or four minutes, and after that it keeps going for as long as you do. There’s no music in it, only wind, wood and dirt.</p>
+  </div>
+</section>
+
+<section id="trick">
+  <div class="wrap">
+    <h2>They build more of whatever stopped you</h2>
+    <p class="say">That sounds bad for you. It’s the best thing in the game.</p>
+    <div class="days">
+      <figure><canvas data-still="monday" role="img" aria-label="Tumbleweeds burn in a fire while the sheriff looks pleased."></canvas><figcaption><b>Monday.</b> Fire stops you.</figcaption></figure>
+      <figure><canvas data-still="tuesday" role="img" aria-label="Three fires in a row. The sheriff says: more of that."></canvas><figcaption><b>Tuesday.</b> Fire worked, so they light more.</figcaption></figure>
+      <figure><canvas data-still="wednesday" role="img" aria-label="A burning swarm pours over all three fires and the sheriff panics."></canvas><figcaption><b>Wednesday.</b> You found a match. Now every fire makes six of you.</figcaption></figure>
+    </div>
+    <div class="clip">
+      <p>So you can plan it. Let the right thing beat you a little, let them buy more of it, then find what turns it around. Fires, ponds, fences, deputies and the camel can all be turned around, and they multiply each other. That’s how one tumbleweed becomes a number with a hundred zeros.</p>
+      <p>And when you lose a street, nobody worries about you, so four times as many come back.</p>
+    </div>
+  </div>
+</section>
+
+<section id="places">
+  <div class="wrap">
+    <h2>Two hours, one button</h2>
+    <p class="say">The button never changes. The ground does.</p>
+    <div class="posters">
+      <figure><canvas data-still="creek" role="img" aria-label="One tumbleweed and a sheriff on an empty street, under a giant number one."></canvas><figcaption><b>Dry Creek</b><i>20 minutes</i>A flat street. You learn to slam, and you meet the camel. This is the part you can play above.</figcaption></figure>
+      <figure><canvas data-still="county" role="img" aria-label="Tumbleweeds pour down a hill behind the running sheriff."></canvas><figcaption><b>The county</b><i>35 minutes</i>Hills. Land on top and you multiply all the way down. The towns warn each other by telegraph.</figcaption></figure>
+      <figure><canvas data-still="ocean" role="img" aria-label="An island of tumbleweeds chases the sheriff, who is rowing a small boat."></canvas><figcaption><b>The ocean</b><i>30 minutes</i>They’re sure you can’t cross water. With a boot in your branches, water is the best ground there is.</figcaption></figure>
+      <figure><canvas data-still="planet" role="img" aria-label="The Earth has become one huge tumbleweed with tired eyes. The sheriff stands on the moon."></canvas><figcaption><b>The planet</b><i>30 minutes</i>The ground is round. Fall far enough and you go all the way around and land on yourself.</figcaption></figure>
+      <figure><canvas data-still="moon" role="img" aria-label="The sheriff sits alone on the moon, under a dark number one."></canvas><figcaption><b>The moon</b><i>5 minutes</i>No wind. No plants. No news.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <h2>The story is the front page</h2>
+    <p class="say">You read the paper between streets, and it gets harder and harder for it to print nothing.</p>
+    <div class="pages">
+      <article style="--n:8"><header><b>The Daily Nothing</b><span>Day 1</span></header><h3>Nothing happened</h3><canvas data-still="d1" role="img" aria-label="An empty street."></canvas><p>More nothing on page 2.</p></article>
+      <article style="--n:10"><header><b>The Daily Nothing</b><span>Day 2</span></header><h3>Tumbleweed seen</h3><canvas data-still="d2" role="img" aria-label="One tumbleweed."></canvas><p>Sheriff says it’s nothing.</p></article>
+      <article style="--n:5.6"><header><b>The Daily Nothing</b><span>Day 4</span></header><h3>Fire works</h3><canvas data-still="d4" role="img" aria-label="A fire and the sheriff."></canvas><p>Two more tonight.</p></article>
+      <article style="--n:8.4"><header><b>The Daily Nothing</b><span>Day 5</span></header><h3>Fire does not work</h3><canvas data-still="d5" role="img" aria-label="Burning tumbleweeds everywhere and the sheriff running."></canvas><p>Who gave it a match?</p></article>
+      <article style="--n:8"><header><b>The Daily Nothing</b><span>Day 9</span></header><h3>Send for the camel</h3><canvas data-still="d9" role="img" aria-label="A camel."></canvas><p>Hadji Ali rides in tomorrow.</p></article>
+      <article style="--n:8.6"><header><b>The Daily Nothing</b><span>Day 13</span></header><h3>Where is the town?</h3><canvas data-still="d13" role="img" aria-label="A mountain of tumbleweeds with a hat on top."></canvas><p>This paper was printed underneath it.</p></article>
+      <article style="--n:10.4"><header><b>The Daily Nothing</b><span>Day 19</span></header><h3>Printed on tumbleweed</h3><canvas data-still="d19" role="img" aria-label="Tired eyes in a page full of tumbleweed."></canvas><p>We ran out of paper. We did not run out of tumbleweed.</p></article>
+      <article style="--n:6.4"><header><b>The Daily Nothing</b><span>Day 24</span></header><h3>Ocean closed</h3><canvas data-still="d24" role="img" aria-label="Something with eyes in the sea."></canvas><p>Ships report rustling.</p></article>
+      <article class="full"><header><b>The Daily Nothing</b><span>Day 30</span></header><h3 id="zeros" aria-label="A number with so many digits that it runs off the page"></h3></article>
+      <article style="--n:8"><header><b>The Daily Nothing</b><span>Day 37</span></header><h3>Nothing happened</h3><canvas data-still="d37" role="img" aria-label="The empty surface of the moon."></canvas><p>Printed on the moon.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="end">
+  <canvas data-still="end" role="img" aria-label="On the moon, the sheriff blows a single seed off his palm. It bounces away as a small tumbleweed."></canvas>
+  <div class="over">
+    <h2>How it ends</h2>
+    <p>The sheriff keeps moving somewhere quieter, until the only quiet place left is the moon. He’s happy there for about a week.</p>
+    <p>Then he finds one seed in his hat. The button comes back one last time, and this time the wind is him.</p>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="wrap">
+    <div class="clip">
+      <h2>The strange parts are true</h2>
+      <p>Tumbleweeds have <a href="https://www.npr.org/2023/11/24/1214974578/giant-tumbleweed-california">swallowed about 100 homes</a> in one California city, and piled up 30 feet high on a highway.</p>
+      <p>A dry tumbleweed carries thousands of seeds and <a href="https://www.colorado.edu/asmagazine/node/2764">scatters them as it rolls and bounces</a>. The slam is how the plant really works.</p>
+      <p>Camels love it. In Saudi Arabia, a plant from the same family is known as <a href="https://www.arabnews.com/node/2585108/saudi-arabia">their favourite food</a>.</p>
+      <p><a href="https://en.wikipedia.org/wiki/Hi_Jolly">Hadji Ali</a> was a real person. He was the lead camel driver for the US Army in the 1850s, and he’s buried in Arizona under a stone pyramid with a copper camel on top. In the game he’s the only one in town who knows what he’s doing.</p>
+    </div>
+    <div class="clip">
+      <h2>What worries me</h2>
+      <p><b>One button for two hours.</b> That’s why the ground changes in every place. If your finger is bored by street five, it’s the first thing to fix.</p>
+      <p><b>Big numbers go numb.</b> A trillion feels small after a quadrillion. That’s why the whole world changes colour at every step, and why the number comes back to 1 at the end.</p>
+      <p><b>Balance.</b> When everything multiplies everything, one combination can break the game. Some of that is the fun, but it needs a lot of testing.</p>
+      <p><b>The closest games.</b> BADLAND also steers a crowd with one touch, and Mob Control also multiplies a crowd. The small tumbleweed games I found don’t multiply. A 2023 <a href="https://josephgallear.itch.io/slow-news-day">game jam entry</a> already has this name, so it may have to change.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script src="sim.js"></script><script src="draw.js"></script><script src="sound.js"></script><script src="main.js"></script><script src="stills.js"></script>
+<script>Game.mount(); Stills.mount();</script>
+</body>
+</html>

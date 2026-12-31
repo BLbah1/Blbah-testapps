@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>May Contain Cat</title>
+<meta name="claude:search" content="May Contain Cat is a short, funny first-person 3D puzzle adventure with a story. Your cat Biscuit slips into a neon-lit supermarket that shut eleven years ago, where everything really is whatever its label says. With a label gun you peel words off things and stick them on others, or on yourself, to climb, float, freeze, grow and bounce through the shop, while a cardboard manager moves only when nobody is looking. Mouse and keyboard, gamepad or touch. Voices and sound effects, no music.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+<style>#wait { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1em; background: #05070a; color: #fffdf6; } #wait b { font: 400 clamp(1.6rem, 5vw, 3rem)/1 Dela, sans-serif; background: #fffdf6; color: #e4502b; padding: 0.35em 0.6em 0.42em; border-radius: 0.5em; position: relative; } #wait b::after { content: ''; position: absolute; left: 0.8em; bottom: -0.38em; width: 0.7em; height: 0.44em; background: #fffdf6; clip-path: polygon(35% 0, 100% 0, 0 100%); } #wait span { display: block; width: 11em; height: 0.35em; border-radius: 1em; background: #fffdf633; overflow: hidden; } #wait i { display: block; height: 100%; background: #f6c326; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.2s; }</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js", "@dimforge/rapier3d-compat": "./lib/rapier.mjs" } }</script>
+<!-- code -->
+<link rel="modulepreload" href="lib/three.core.js">
+<link rel="modulepreload" href="lib/three.module.js">
+<link rel="modulepreload" href="lib/rapier.mjs">
+<link rel="modulepreload" href="js/actors.js">
+<link rel="modulepreload" href="js/cat.js">
+<link rel="modulepreload" href="js/chapters/common.js">
+<link rel="modulepreload" href="js/chapters/frozen.js">
+<link rel="modulepreload" href="js/chapters/hall.js">
+<link rel="modulepreload" href="js/chapters/till.js">
+<link rel="modulepreload" href="js/chapters/toys.js">
+<link rel="modulepreload" href="js/chapters/warehouse.js">
+<link rel="modulepreload" href="js/fx.js">
+<link rel="modulepreload" href="js/game.js">
+<link rel="modulepreload" href="js/gfx.js">
+<link rel="modulepreload" href="js/lines.js">
+<link rel="modulepreload" href="js/manager.js">
+<link rel="modulepreload" href="js/needs.js">
+<link rel="modulepreload" href="js/pack.js">
+<link rel="modulepreload" href="js/room.js">
+<link rel="modulepreload" href="js/sim.js">
+<link rel="modulepreload" href="js/sound.js">
+<link rel="modulepreload" href="js/sounds.js">
+<link rel="modulepreload" href="js/stages.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/view.js">
+<link rel="modulepreload" href="js/voices.js">
+<link rel="modulepreload" href="js/words.js">
+<link rel="modulepreload" href="js/you.js">
+<!-- /code -->
+</head>
+<body>
+<canvas id="c" aria-label="The game"></canvas>
+<div id="ui"></div>
+<div id="wait"><b>SAYSO</b><p>Opening up…</p><span><i></i></span></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

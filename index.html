@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب تجريبية · بلباه</title>
+<meta name="claude:search" content="Arabic right-to-left menu page for small browser games. The first screen shows four featured games side by side, each card in that game's own colours and lettering: a lamp-lit kitchen tower defense, a neon supermarket puzzle adventure, a print-shop word story and a beat-maker reverse tower defense. More games are listed below. Also called a game hub or games launcher page.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Lalezar";src:url(assets/lalezar-arabic-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rubik AR";font-weight:700;src:url(assets/rubik-arabic-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gravitas One";src:url(assets/gravitas-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nanum Pen";src:url(assets/nanum-pen-script-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Dela Gothic";src:url(assets/dela-gothic-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"League Gothic";src:url(assets/league.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Abril Fatface";src:url(assets/abril.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Modak";src:url(assets/modak.woff2) format("woff2");font-display:swap}
+:root{--bg:#100d16;--card:#1d1828;--line:#2f2840;--ink:#f4efe6;--soft:#b9b0c9;--mute:#857b99;--ar:"Rubik AR","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif}
+body{overflow-x:clip}
+
+/* first screen: header + four featured games, no scrolling needed */
+.first{height:100svh;min-height:520px;display:flex;flex-direction:column;padding:clamp(10px,2vw,22px);gap:clamp(10px,1.6vw,18px)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-inline:4px}
+h1{font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(28px,4.2vw,44px);line-height:1}
+header a{font-family:var(--ar);font-size:14px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}
+header a:hover{color:var(--ink)}
+.feat{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:inherit}
+@media (max-width:999px){.feat{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}}
+.g{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:clamp(14px,2.2vw,28px);border-radius:clamp(14px,1.6vw,22px);overflow:hidden;isolation:isolate;text-decoration:none;color:var(--fg);background:var(--bgc);transition:transform .2s ease,box-shadow .2s ease;outline-offset:3px}
+.g:hover,.g:focus-visible{transform:translateY(-4px);box-shadow:0 22px 44px -22px var(--glow)}
+.g .t{direction:ltr;text-align:left}
+.g .ar{font-family:var(--ar);font-size:clamp(12px,1.25vw,15px);line-height:1.6;max-width:34ch}
+.g .ar b{display:block;font-size:clamp(14px,1.5vw,18px);margin-bottom:2px}
+.g .go{align-self:flex-start;font-family:var(--ar);font-size:clamp(12px,1.2vw,14px);padding:7px 16px;border-radius:999px;background:var(--btn);color:var(--btnfg)}
+
+/* Beware of the Teapot: a lamp at night on the kitchen table */
+.tea{--bgc:#120a1a;--fg:#fbf3dc;--glow:#ffcf6b;--btn:#e4472f;--btnfg:#fff}
+.tea::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(closest-side at 30% 22%,#ffd98a 0%,#e9a54a55 32%,transparent 70%)}
+.tea::after{content:"";position:absolute;z-index:-1;left:-6%;bottom:-8%;width:78%;aspect-ratio:1.5;background:#05030a;opacity:.85;
+  clip-path:polygon(8% 100%,10% 62%,18% 44%,30% 36%,44% 34%,52% 22%,58% 20%,60% 30%,72% 34%,86% 30%,96% 18%,99% 22%,92% 42%,80% 52%,74% 70%,76% 100%)}
+.tea .t b{display:block;font:400 clamp(22px,2.7vw,40px)/1.02 "Gravitas One",serif;text-transform:uppercase}
+.tea .t i{display:block;font:400 clamp(20px,2.2vw,30px)/1 "Nanum Pen",cursive;color:#ffd98a;margin-top:8px;font-style:normal}
+
+/* May Contain Cat: paper labels in a dark, neon-lit shop */
+.cat{--bgc:#05070a;--fg:#fffdf6;--glow:#19888a;--btn:#f6c326;--btnfg:#1b1917}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#19888a33,transparent 45%),repeating-linear-gradient(90deg,transparent 0 46px,#ffffff07 46px 48px);box-shadow:inset 0 3px 0 #e4502b}
+.cat .t{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cat .t span{font:400 clamp(20px,2.6vw,38px)/1 "Dela Gothic",sans-serif;color:#1b1917;background:#fffdf6;padding:.12em .28em .2em;border-radius:.14em;box-shadow:0 .06em .16em #000a;transform:rotate(-1.4deg)}
+.cat .t span:nth-child(2){transform:rotate(.9deg);background:#f6c326}
+.cat .t span:nth-child(3){transform:rotate(-.6deg)}
+
+/* What Was It Called?: a print shop sheet */
+.wwic{--bgc:#f3f3ee;--fg:#1b1821;--glow:#1b1821;--btn:#1b1821;--btnfg:#f3f3ee}
+.wwic::before{content:"";position:absolute;inset:clamp(8px,1vw,12px);z-index:-1;border:2px solid #1b1821;border-radius:clamp(8px,1vw,14px)}
+.wwic .t .a{display:block;font:400 clamp(40px,5.4vw,82px)/.88 "League Gothic",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.wwic .t .b{display:block;font:400 clamp(26px,3.2vw,48px)/1 "Abril Fatface",serif}
+
+/* Catchy: a yellow sunburst and a navy beat grid */
+.catchy{--bgc:#ffc42e;--fg:#121c56;--glow:#ff5a36;--btn:#121c56;--btnfg:#fff}
+.catchy::before{content:"";position:absolute;inset:-30%;z-index:-1;background:repeating-conic-gradient(from 4deg at 50% 40%,#ffb814 0 15deg,#ffc42e 15deg 30deg)}
+.catchy .t b{display:block;font:400 clamp(52px,7vw,108px)/.8 "Modak",sans-serif;color:#2f50e4;-webkit-text-stroke:2px #121c56;letter-spacing:.01em}
+.catchy .beat{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;direction:ltr;margin-top:10px;max-width:200px}
+.catchy .beat i{aspect-ratio:1;border-radius:5px;background:#2c3a94}
+.catchy .beat i.on{background:#ff5a36}.catchy .beat i.gum{background:#ff9ac7}
+
+/* the rest of the games */
+.more{max-width:1240px;margin:0 auto;padding:36px clamp(14px,4vw,40px) 56px}
+.more h2{font-family:"Rubik AR",sans-serif;font-size:20px;margin-bottom:6px}
+.more>p{color:var(--mute);font-size:14px;margin-bottom:18px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.list a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none;transition:border-color .15s}
+.list a:hover,.list a:focus-visible{border-color:var(--c);outline:none}
+.list b{font-family:"Lalezar",sans-serif;font-weight:400;font-size:24px;line-height:1.15}
+.list .en{font-size:13px;color:var(--mute);direction:ltr;text-align:right}
+.list p{color:var(--soft);font-size:14px;line-height:1.7}
+.list .k{font-size:12px;color:var(--c)}
+.td{--c:#ffb347}.proto{--c:#7fd6c2}.story{--c:#f28ca8}
+footer{color:var(--mute);font-size:13px;margin-top:28px}
+@media (max-width:640px){.g .ar span{display:none}.g .go{padding:6px 12px}}
+@media (max-height:620px){.g .ar span{display:none}}
+@media (prefers-reduced-motion:reduce){.g{transition:none}.g:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="first">
+  <header>
+    <h1>ألعاب تجريبية</h1>
+    <a href="#more">باقي الألعاب</a>
+  </header>
+  <div class="feat">
+    <a class="g tea" href="games/beware-of-the-teapot/">
+      <span class="t"><b>Beware of the Teapot</b><i>The teapot is harmless. Its shadow is not.</i></span>
+      <span class="ar"><b>احذر الإبريق</b><span>تاور ديفنس على طاولة المطبخ بالليل: تمسك المصباح، وظلال أغراض المطبخ تصير وحوش تصد الحشرات.</span></span>
+      <span class="go">العب</span>
+    </a>
+    <a class="g cat" href="games/may-contain-cat/">
+      <span class="t"><span>MAY</span><span>CONTAIN</span><span>CAT</span></span>
+      <span class="ar"><b>قد يحتوي على قطة</b><span>مغامرة ألغاز في سوبرماركت مقفل، كل شي فيه يصير اللي مكتوب على ملصقه. تحميلها أطول شوي.</span></span>
+      <span class="go">العب</span>
+    </a>
+    <a class="g wwic" href="games/what-was-it-called/">
+      <span class="t"><span class="a">What was it</span><span class="b">called?</span></span>
+      <span class="ar"><b>وش كان اسمه؟</b><span>بلدة على البحر طاحت ملصقاتها، والناس يوصفون لك الناقص وأنت تطبع الكلمة وترجعه.</span></span>
+      <span class="go">العب</span>
+    </a>
+    <a class="g catchy" href="games/catchy/">
+      <span class="t"><b>Catchy</b><span class="beat" aria-hidden="true"><i class="on"></i><i></i><i class="gum"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="gum"></i></span></span>
+      <span class="ar"><b>كاتشي</b><span>أنت الأغنية اللي علقت في راس واحد. ترتب هجومك على صانع إيقاع، وفيها صوت.</span></span>
+      <span class="go">العب</span>
+    </a>
+  </div>
+</div>
+
+<section class="more" id="more">
+  <h2>باقي الألعاب</h2>
+  <p>تاور ديفنس ونماذج وقصص ثانية انبنت في المحادثات.</p>
+  <div class="list">
+    <a class="td" href="games/pluck-thread/"><span class="k">تاور ديفنس</span><b>بلَك</b><span class="en">Pluck</span><p>الطريق خيط تقدر تسحبه وترسم مساره، أو تشده مثل النبّالة وترمي الحشرات.</p></a>
+    <a class="td" href="games/cancel-anytime/"><span class="k">تاور ديفنس</span><b>ألغِ في أي وقت*</b><span class="en">Cancel Anytime*</span><p>تحمي زر إلغاء الاشتراك من مؤشرات الماوس بالنوافذ المنبثقة والكابتشا.</p></a>
+    <a class="td" href="games/nobody-wake-bernard/"><span class="k">منصات + تاور ديفنس</span><b>لا أحد يصحّي برنارد</b><span class="en">Nobody Wake Bernard</span><p>عملاق نايم ومدينة فوقه، وأنت حارس الليل اللي يسكّت المنبهات. ثمان مراحل.</p></a>
+    <a class="proto" href="games/slow-news-day/"><span class="k">نموذج</span><b>يوم أخبار هادي</b><span class="en">Slow News Day</span><p>تاور ديفنس معكوس: أنت كرة شوك في بلدة هادية، وكل ضربة قوية تكثّرك.</p></a>
+    <a class="proto" href="games/reverse-td-ideas/"><span class="k">أفكار</span><b>أربع أفكار تاور ديفنس معكوس</b><span class="en">Four reverse tower defense ideas</span><p>أربع أفكار تكون فيها أنت المهاجم، ولكل فكرة لعبة صغيرة تجربها.</p></a>
+    <a class="proto" href="games/best-before-friday/"><span class="k">نموذج</span><b>صالح حتى الجمعة</b><span class="en">Best Before Friday</span><p>عربة تسوق بعجلة خربانة وسلطعون، تجمع قطار عربات وتمشي 950 كم للبحر.</p></a>
+    <a class="story" href="games/back-by-sunset/"><span class="k">قصة</span><b>ارجع قبل الغروب</b><span class="en">Back by Sunset</span><p>عن قصة تولستوي: تمشي حول الأرض وترجع قبل الغروب. خمسة أيام ونهايتين.</p></a>
+  </div>
+  <footer>الألعاب نفسها بالإنجليزي. اللي فيها حفظ تحفظ تقدمك في متصفحك على هذا الجهاز.</footer>
+</section>
+</body>
+</html>

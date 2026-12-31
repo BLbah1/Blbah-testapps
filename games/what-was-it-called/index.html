@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What Was It Called?</title>
+<meta name="claude:search" content="A story game about words. In a harbour town a thing only exists while it wears a label, and the labels have come off. People come to your print shop and describe the hole. Work out what is missing, type the word, pull the press, and it comes back to the whole town. About two hundred words do something.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="live" class="vh" aria-live="polite"></div>
+<div id="string"><ol></ol></div>
+<button id="note" type="button" aria-label="The notice on the wall" hidden><span></span></button>
+<button id="book" type="button" aria-label="Everything you remembered" hidden>+<b>0</b> small words</button>
+<button id="more" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+<div id="say" class="say" hidden><p></p><span class="next" aria-hidden="true"></span></div>
+<div id="toast" hidden></div>
+<div id="slips" hidden><button type="button" class="tagb" id="outside">Look outside</button><button type="button" class="tagb" id="tell">Tell me more</button><button type="button" class="tagb" id="ask">Ask Tobias</button></div>
+<label class="vh" for="word">Type the missing word</label>
+<input id="word" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="done">
+<p id="ghost" aria-hidden="true"></p>
+<button id="lever" type="button" aria-label="Pull the lever and print the word"></button>
+<div id="keys" hidden></div>
+<div id="town" hidden><button type="button" class="tagb" id="back">Back to the counter</button><p>Drag to look around. Tap people to talk to them.</p></div>
+<div id="bubble" hidden></div>
+<div id="labels" hidden></div>
+<div id="big" aria-hidden="true"></div>
+<div id="sheet" class="over" hidden><div id="paper"></div><button type="button" class="tagb shut">Put it back</button></div>
+<div id="ledger" class="over" hidden><div id="listing"></div><button type="button" class="tagb shut">Close the book</button></div>
+<div id="menu" class="over" hidden><div><h2>What was it called?</h2><button type="button" class="opt" id="m-music" aria-pressed="true">Music</button><button type="button" class="opt" id="m-sound" aria-pressed="true">Sound</button><button type="button" class="opt" id="m-keys" aria-pressed="false">Letters on the screen</button><button type="button" class="opt" id="m-eve" aria-pressed="false" hidden>Evening</button><button type="button" class="opt plain" id="m-new">Start again from the beginning</button><p class="small">Inspired by one idea in Yōko Ogawa’s novel <cite>The Memory Police</cite>: things vanish from an island, and then from everyone’s mind. The town, the people and the story here are new.</p><p class="small">Instrument recordings: tonejs-instruments by Nicholaus P. Brosowsky, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, shortened.</p></div><button type="button" class="tagb shut">Close</button></div>
+<div id="card" class="card" hidden></div>
+<div id="load"><p>Unlocking the shop…</p></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cancel Anytime*</title>
+<meta name="claude:search" content="A funny tower defense game in the browser. You protect a Cancel button from people who want to end their subscription. The towers are pop-ups, captchas, cookie notices, loading rings and a sad puppy, the enemies are mouse cursors, and the button has legs, so you make him run. Five levels go through the history of web design, from 1998 bevels to 2026 AI, with an endless mode called Auto-renew and a last level that turns your own pop-ups on you. 3D, mouse or touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root { color-scheme: light; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px) }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #0000e6; overscroll-behavior: none }
+[hidden] { display: none !important }
+h1, h2, h3, p { margin: 0 }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation }
+
+/* one set of names, five years of taste */
+body { --f: Geo, Outfit, sans-serif; --t: Geo, Outfit, sans-serif; --fw: 500; --bold: 800; --bg: #fff; --ink: #0b0b5e; --soft: #4d4da8; --line: 0 solid; --r: 16px; --sh: 0 5px 0 #00009a, 0 14px 30px #00004d66; --btn: #ffe600; --btn-ink: #0b0b5e; --btn-sh: 0 5px 0 #b39f00; --btn-r: 13px; --btn2: #fff; --btn2-ink: #0000e6; --btn2-sh: 0 4px 0 #b8b8f0; --hot: #ff3b26; --good: #0a8f3c; --bar: #0000e6; --bar-ink: #fff; --slot: #eef; --pick: #ffe600; --veil: #0000789e; font: var(--fw) 16px/1.35 var(--f); color: var(--ink); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none }
+body[data-year="1998"] { --f: Pixel, Tahoma, Verdana, sans-serif; --t: Comic, "Comic Sans MS", cursive; --fw: 400; --bold: 700; --bg: #c6c6c6; --ink: #000; --soft: #333; --r: 0px; --sh: inset 2px 2px #fff, inset -2px -2px #6f6f6f, 0 0 0 1px #000, 4px 4px 0 #0004; --btn: #c6c6c6; --btn-ink: #000; --btn-sh: inset 2px 2px #fff, inset -2px -2px #6f6f6f, 0 0 0 2px #000; --btn-r: 0px; --btn2: #c6c6c6; --btn2-ink: #000; --btn2-sh: inset 2px 2px #fff, inset -2px -2px #6f6f6f, 0 0 0 1px #000; --hot: #c00000; --good: #007a00; --bar: linear-gradient(90deg, #000a80, #1f8fe0); --slot: #dedede; --pick: #000a80; --veil: #00484899 }
+body[data-year="2007"] { --f: Round, "Trebuchet MS", sans-serif; --t: Round, "Trebuchet MS", sans-serif; --fw: 400; --bold: 700; --bg: linear-gradient(#fff, #dcecf8); --ink: #1f3f5c; --soft: #44688a; --line: 1.5px solid #9cc6e6; --r: 15px; --sh: 0 4px 12px #0a3a6666, inset 0 1px 0 #fff; --btn: linear-gradient(#c5f06c, #86cf26 49%, #63b40c 51%, #8fd83a); --btn-ink: #1d3d00; --btn-sh: 0 0 0 1.5px #4a8a06, 0 4px 9px #1d4d0066, inset 0 1px 0 #ffffffb0; --btn-r: 24px; --btn2: linear-gradient(#fff, #e8f3fb 49%, #cfe4f4 51%, #e6f3fc); --btn2-ink: #1f5c8f; --btn2-sh: 0 0 0 1.5px #8fbfe2, 0 3px 7px #0a3a6640; --hot: #d93a0a; --good: #3f8a00; --bar: linear-gradient(#bfe4ff, #6bb8f2 48%, #3f97e0 50%, #7cc7f8); --bar-ink: #fff; --slot: #fff; --pick: #ff8a00; --veil: #0d4a8099 }
+body[data-year="2014"] { --f: Flat, Lato, sans-serif; --t: Flat, Lato, sans-serif; --fw: 400; --bold: 900; --bg: #fff; --ink: #2c3e50; --soft: #5b6f80; --r: 4px; --sh: none; --btn: #e74c3c; --btn-ink: #fff; --btn-sh: none; --btn-r: 4px; --btn2: #ecf0f1; --btn2-ink: #2c3e50; --btn2-sh: none; --hot: #c0392b; --good: #148f6f; --bar: #34495e; --slot: #ecf0f1; --pick: #e74c3c; --veil: #2c3e50c4 }
+body[data-year="2020"] { --f: Geo, Outfit, sans-serif; --t: Chub, Georgia, serif; --fw: 500; --bold: 800; --bg: #fff4e4; --ink: #1d4a3a; --soft: #4a6b5c; --r: 24px; --sh: 0 8px 22px #0a2e2240; --btn: #e8552d; --btn-ink: #fff8ee; --btn-sh: none; --btn-r: 30px; --btn2: #f7dccb; --btn2-ink: #1d4a3a; --btn2-sh: none; --hot: #c73a14; --good: #1d6a4c; --bar: #f7d9c8; --bar-ink: #1d4a3a; --slot: #fde6d2; --pick: #e8552d; --veil: #0e3a2cb8 }
+body[data-year="2026"] { --f: Inter, sans-serif; --t: Thin, Georgia, serif; --fw: 500; --bold: 700; --bg: #fffffff0; --ink: #1c1830; --soft: #5d5678; --line: 1px solid #e2dcf6; --r: 22px; --sh: 0 10px 34px #4a2fd02e; --btn: linear-gradient(90deg, #6b4dff, #e0509a); --btn-ink: #fff; --btn-sh: 0 5px 16px #6b4dff59; --btn-r: 30px; --btn2: #f1edfd; --btn2-ink: #3b2f86; --btn2-sh: none; --hot: #d81f5c; --good: #4a2fd0; --bar: linear-gradient(90deg, #efe9ff, #ffe9f4, #e6f6ff); --bar-ink: #1c1830; --slot: #f6f3fe; --pick: #6b4dff; --veil: #3b2f8673 }
+
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: crosshair }
+#c.hand { cursor: pointer } #c.grab { cursor: grabbing } #c.arrow { cursor: default } #c.none { cursor: none }
+.box { background: var(--bg); color: var(--ink); border: var(--line); border-radius: var(--r); box-shadow: var(--sh) }
+.b { background: var(--btn); color: var(--btn-ink); border-radius: var(--btn-r); box-shadow: var(--btn-sh); font-weight: var(--bold); min-height: 48px; padding: 8px 20px; line-height: 1.15; transition: transform .08s, filter .12s }
+.b.two { background: var(--btn2); color: var(--btn2-ink); box-shadow: var(--btn2-sh) }
+.b:hover { filter: brightness(1.06) } .b:active { transform: translateY(2px) } .b:disabled { filter: grayscale(1) opacity(.5); cursor: default; transform: none }
+button:focus-visible, #c:focus-visible { outline: 3px solid var(--pick); outline-offset: 3px }
+
+/* top row */
+#hud { position: fixed; inset: calc(8px + var(--st)) calc(10px + var(--sr)) auto calc(10px + var(--sl)); display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: start; pointer-events: none }
+#hud > * { pointer-events: auto } #hud .row { display: flex; gap: 8px } #hud .row:last-child { justify-content: flex-end }
+.chip { height: 42px; display: flex; align-items: center; gap: 8px; padding: 0 13px; white-space: nowrap; font-size: 15px } .chip b { font-weight: var(--bold); font-size: 19px; line-height: 1 }
+#money b { min-width: 2.4ch } #money.bump { animation: bump .2s } #gone.bump { animation: shake .4s; color: var(--hot) } #gone.near { color: var(--hot) }
+.coin { width: 21px; height: 21px; border-radius: 50%; background: #ffcf1f; box-shadow: inset 0 0 0 3px #e0a400, inset 0 0 0 4px #ffe680; flex: none } .xx { width: 21px; height: 21px; flex: none }
+#month { flex-direction: column; justify-content: center; height: auto; min-height: 42px; gap: 3px; padding: 5px 15px 6px; min-width: 170px } #month b { font-size: 17px } #coming { display: flex; gap: 10px; font-size: 13.5px; font-weight: var(--bold); align-items: center; min-height: 20px } #coming span { display: flex; align-items: center; gap: 1px } #coming img { width: 24px; height: 24px; margin: -3px 0 } #coming i { height: 5px; width: 120px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 18%, #0000); overflow: hidden; display: block } #coming i::after { content: ""; display: block; height: 100%; width: calc(var(--k, 0) * 100%); background: var(--good) }
+.tool { width: 42px; height: 42px; display: grid; place-items: center; font-weight: var(--bold); font-size: 16px } .tool svg { width: 20px; height: 20px }
+@keyframes bump { 45% { transform: scale(1.12) } } @keyframes shake { 20%, 60% { transform: translateX(-4px) } 40%, 80% { transform: translateX(4px) } }
+
+/* bottom row */
+#dock { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; gap: 12px; padding: 0 calc(10px + var(--sr)) calc(10px + var(--sb)) calc(10px + var(--sl)); pointer-events: none; transition: transform .3s cubic-bezier(.2, .8, .3, 1) } #dock > * { pointer-events: auto } #dock.away { transform: translateY(130%) }
+#shop { display: flex; gap: 6px; padding: 7px }
+.slot { position: relative; width: 74px; height: 78px; border-radius: calc(var(--r) * .55); background: var(--slot); display: grid; justify-items: center; align-content: end; padding-bottom: 5px; font-weight: var(--bold); font-size: 15px; line-height: 1; touch-action: none; transition: transform .1s }
+.slot img { width: 60px; height: 60px; margin: -9px 0 -3px; pointer-events: none; transition: transform .14s cubic-bezier(.3, 1.6, .5, 1) } .slot:hover img, .slot.on img { transform: translateY(-5px) scale(1.09) } .slot.on { box-shadow: inset 0 0 0 3px var(--pick) } .slot.poor { color: var(--hot) } .slot.poor img { filter: grayscale(.85) opacity(.6) } .slot kbd { position: absolute; left: 6px; top: 5px; font: inherit; font-size: 11.5px; opacity: .55 }
+.slot.new::after { content: "new"; position: absolute; top: -7px; right: -4px; background: var(--hot); color: #fff; font-size: 12px; padding: 2px 6px 3px; border-radius: calc(var(--r) * .4) } .point { animation: point .7s infinite alternate !important } @keyframes point { to { box-shadow: 0 0 0 5px var(--pick) } }
+#go { height: 92px; min-width: 150px; font-size: 18px; display: grid; place-content: center; gap: 3px; position: relative } #go small { font-size: 13px; font-weight: var(--fw); opacity: .85 }
+#go.hide { --q: 1 } #go.hide::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: .34; clip-path: inset(0 0 0 calc(var(--q) * 100%)); pointer-events: none }
+
+/* cards */
+#note { position: fixed; left: 12px; right: 12px; margin: 0 auto; width: fit-content; max-width: min(520px, calc(100vw - 24px)); top: calc(66px + var(--st)); padding: 10px 40px 11px 16px; font-size: 16px; line-height: 1.32; z-index: 3 } #note b { font-weight: var(--bold) } #note button { position: absolute; right: 2px; top: 2px; width: 38px; height: 38px; font-size: 19px; opacity: .6 }
+#tip, #card { position: fixed; z-index: 4; width: 264px; padding: 12px 15px 14px; font-size: 14.5px; line-height: 1.34 } #tip { pointer-events: none } #tip h3, #card h3 { font: var(--bold) 18px/1.15 var(--f); display: flex; justify-content: space-between; gap: 10px } #tip p, #card p { margin-top: 5px; color: var(--soft) } #card p b, #tip p b { color: var(--ink) } #card .row { display: flex; gap: 8px; margin-top: 12px } #card .b { flex: 1 1 auto; min-height: 46px; padding: 5px 12px; font-size: 15px } .dots { display: inline-flex; gap: 4px; align-items: center } .dots i { width: 10px; height: 10px; border-radius: calc(var(--r) * 2); border: 2px solid var(--good) } .dots i.on { background: var(--good) }
+#toast { position: fixed; left: 50%; bottom: calc(118px + var(--sb)); transform: translateX(-50%); padding: 8px 16px; font-weight: var(--bold); font-size: 15px; pointer-events: none; opacity: 0; transition: opacity .18s; white-space: nowrap; z-index: 5 } #toast.on { opacity: 1 }
+#say { position: fixed; left: 0; top: 0; z-index: 6; max-width: min(360px, calc(100vw - 40px)); padding: 13px 18px 14px; font-size: 19px; line-height: 1.28; pointer-events: none } #say::after { content: ""; position: absolute; left: calc(var(--tx, 50%) - 9px); bottom: -13px; border: 10px solid #0000; border-top: 14px solid var(--tail, #fff); border-bottom: 0 } body[data-year="1998"] { --tail: #c6c6c6 } body[data-year="2020"] { --tail: #fff4e4 }
+.mut { position: fixed; left: 0; top: 0; pointer-events: none; font-size: 13.5px; font-weight: var(--bold); padding: 3px 9px 4px; white-space: nowrap; background: #17171c; color: #fff; border-radius: calc(var(--r) * .5); opacity: 0; z-index: 2; will-change: transform } .mut.up { background: #fff; color: #17171c } .mut.free { background: #ffe600; color: #17171c; font-size: 18px; padding: 5px 13px 6px }
+#shout { position: fixed; left: 50%; top: 36%; transform: translate(-50%, -50%); font: var(--bold) clamp(30px, 6vw, 62px)/1 var(--t); color: #fff; text-align: center; pointer-events: none; opacity: 0; z-index: 5; text-shadow: 0 3px 0 #0008, 0 0 18px #0009; white-space: nowrap } #shout.end { top: 19%; color: #2b2350; text-shadow: 0 0 30px #fff, 0 0 10px #fffc; font-size: clamp(38px, 8.4vw, 96px) }
+
+/* windows */
+#over { position: fixed; inset: 0; z-index: 10; display: grid; place-items: safe center; padding: calc(16px + var(--st)) calc(16px + var(--sr)) calc(16px + var(--sb)) calc(16px + var(--sl)); overflow: auto; touch-action: pan-y; background: var(--veil); animation: fade .22s } #over.clear { background: none } @keyframes fade { from { opacity: 0 } }
+.win { width: min(480px, 100%); overflow: hidden; animation: pop .32s cubic-bezier(.2, 1.5, .4, 1) } @keyframes pop { from { transform: scale(.86) } } .win > .bar { background: var(--bar); color: var(--bar-ink); padding: 9px 15px; font-weight: var(--bold); font-size: 16px; line-height: 1.2; display: flex; justify-content: space-between } body[data-year="1998"] .win { padding: 4px } .win > .in { padding: 18px 20px 20px; display: grid; gap: 13px } .win h2 { font: var(--bold) 31px/1.08 var(--t) } body[data-year="2026"] .win h2 { font: italic 400 38px/1.02 var(--t) } .win p { font-size: 17px } .win .b { width: 100%; font-size: 17px }
+.msgs { display: grid; gap: 9px; justify-items: start } .msgs p { background: color-mix(in srgb, var(--ink) 9%, #0000); padding: 9px 14px 10px; border-radius: calc(var(--r) * .75) calc(var(--r) * .75) calc(var(--r) * .75) 3px; max-width: 96%; animation: rise .3s both } .msgs p.me { justify-self: end; background: var(--good); color: #fff } @keyframes rise { from { opacity: 0; transform: translateY(8px) } } body[data-year="1998"] .msgs { background: #fff; padding: 12px 14px; box-shadow: inset 2px 2px #6f6f6f, inset -2px -2px #fff; font-family: Times, serif; gap: 10px } body[data-year="1998"] .msgs p { background: none; padding: 0; font-size: 18px }
+.ab { display: grid; grid-template-columns: 1fr 1fr; gap: 14px } .ab button { text-align: left; padding: 14px 16px 16px; background: var(--slot); border-radius: calc(var(--r) * .7); display: grid; gap: 5px; align-content: start; box-shadow: var(--btn2-sh); color: var(--ink); transition: transform .1s } .ab button:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--pick) } .ab i { font: var(--bold) 46px/1 var(--t); color: var(--good); font-style: normal } .ab b { font-weight: var(--bold); font-size: 18px; line-height: 1.15 } .ab span { font-size: 15px; line-height: 1.34; color: var(--soft) }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px } .facts div { font-size: 14.5px; line-height: 1.25; color: var(--soft) } .facts b { display: block; font: var(--bold) 34px/1.05 var(--t); color: var(--ink) } .facts img { width: 58px; height: 58px; margin: -12px 4px -10px -8px; vertical-align: middle } body[data-year="2026"] .facts b { font: 700 30px/1.05 var(--f) }
+.quote { border-top: 1px solid color-mix(in srgb, var(--ink) 20%, #0000); padding-top: 13px } .quote b { font-weight: var(--bold) }
+#who { max-height: 34vh; overflow: auto; display: grid; gap: 9px; touch-action: pan-y } #who div { display: grid; grid-template-columns: 42px 1fr; gap: 11px; align-items: center; font-size: 14.5px; line-height: 1.3 } #who img { width: 42px; height: 42px } #who b { font-weight: var(--bold) }
+.years { display: grid; gap: 9px } .years .b { display: flex; justify-content: space-between; align-items: center; font-size: 20px } .years small { font-size: 14px; font-weight: 500 }
+#year { position: fixed; inset: 0; z-index: 12; display: grid; place-content: center; justify-items: center; gap: 1vh; text-align: center; pointer-events: none } #year b { font: var(--bold) min(38vw, 52vh)/.86 var(--t) } #year span { font: var(--fw) clamp(18px, 3vw, 30px)/1.2 var(--f) } #year.go { animation: yout .5s .1s both } @keyframes yout { to { opacity: 0; transform: scale(1.12) } }
+
+/* first screen */
+#title { position: fixed; inset: 0; pointer-events: none; display: grid; align-content: end; justify-items: center; gap: 12px; padding: 0 16px calc(26px + var(--sb)); z-index: 8 } #title > * { pointer-events: auto } #title p { color: #fff; font-size: 18px; text-align: center; max-width: 40ch; pointer-events: none; text-wrap: balance } #title .pair { display: flex; gap: 11px; flex-wrap: wrap; justify-content: center } #title .b { font-size: 17px } .in .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .in .pair .b { padding-left: 6px; padding-right: 6px } #title #play { font-size: 21px; min-width: 250px; min-height: 60px }
+#share { position: absolute; top: calc(12px + var(--st)); right: calc(12px + var(--sr)); --claude-color: #0000e6; --claude-background: #fff; --claude-radius: 11px; --claude-height: 40px; --claude-font-family: Geo, sans-serif }
+#fine { position: absolute; left: calc(14px + var(--sl)); bottom: calc(12px + var(--sb)); font-size: 13px !important; opacity: .85 }
+
+/* the last day */
+.wall { width: min(400px, calc(100vw - 32px)); position: fixed; z-index: 11; animation: pop .3s cubic-bezier(.2, 1.5, .4, 1) } .wall .in { gap: 14px } .wall .tiny { justify-self: center; min-height: 44px; font-size: 13.5px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; padding: 0 12px } .grid9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px } .grid9 button { aspect-ratio: 1; background: #e9ecf1; overflow: hidden; position: relative } .grid9 canvas { width: 100%; height: 100%; display: block } .grid9 .on { box-shadow: 0 0 0 4px #2f6fe8 } .legal { height: 190px; overflow: auto; touch-action: pan-y; background: #fff; color: #333; padding: 12px 14px; font: 13px/1.45 Times, serif; box-shadow: inset 0 0 0 1px #0002; user-select: none }
+.turn { width: 74px; height: 74px; border-radius: 50%; border: 9px solid color-mix(in srgb, var(--pick) 22%, #0000); border-top-color: var(--pick); animation: turn 1s linear infinite; justify-self: center } @keyframes turn { to { transform: rotate(1turn) } }
+#card3d { perspective: 1500px; width: min(720px, 100%, 105vh); cursor: pointer } #flip { position: relative; aspect-ratio: 3 / 2; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.4, 0, .2, 1) } #flip.back { transform: rotateY(180deg) } #flip > * { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6px; box-shadow: 0 18px 50px #0008; width: 100%; height: 100% } #flip .rear { transform: rotateY(180deg); background: #fbf6e6; color: #26324d; display: grid; grid-template-columns: 1.55fr 1fr; padding: 5% 5% 4%; gap: 5%; font: 400 clamp(12.5px, 2.6vw, 22px)/1.32 Comic, cursive } .rear .l { display: grid; gap: .6em; align-content: start } .rear .r { border-left: 2px solid #26324d55; padding-left: 9%; display: grid; align-content: space-between; justify-items: end } .rear .to { justify-self: stretch; display: grid; gap: 1em } .rear .to span { border-bottom: 2px solid #26324d44; min-height: 1.4em }
+#load { position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 16px; background: #0000e6; color: #fff; font: 500 19px Geo, sans-serif } #load.gone { opacity: 0; transition: opacity .45s; pointer-events: none } #load i { width: 40px; height: 40px; border-radius: 50%; border: 6px solid #ffffff40; border-top-color: #fff; animation: turn 1s linear infinite }
+
+body:not([data-year]) .win .b.two { background: #e6e9ff; box-shadow: 0 4px 0 #bcc3ff }
+
+@media (max-width: 860px) { .chip { height: 38px; padding: 0 10px; gap: 6px; font-size: 13.5px } .chip b { font-size: 16.5px } .tool { width: 38px; height: 38px } #month { min-width: 0; min-height: 38px; padding: 4px 11px 5px } #month b { font-size: 14.5px } #gone span { display: none } .slot { width: 62px; height: 68px } .slot img { width: 50px; height: 50px } #go { height: 82px; min-width: 116px; padding: 6px 14px; font-size: 16px } #coming { gap: 7px; font-size: 12.5px } #coming img { width: 21px; height: 21px } }
+@media (max-width: 620px) {
+  #hud { gap: 6px; inset: calc(6px + var(--st)) calc(6px + var(--sr)) auto calc(6px + var(--sl)); grid-template-columns: 1fr auto } #hud .row { gap: 6px } #month { grid-area: 2 / 1 / 3 / 3; justify-self: center; flex-direction: row; align-items: center; gap: 12px; padding: 4px 14px } .chip { padding: 0 11px; flex: none } .coin, .xx { width: 17px; height: 17px } #money b { min-width: 0 } #mute { display: none } #coming i { width: 74px }
+  #dock { flex-direction: column-reverse; align-items: center; gap: 7px; padding: 0 0 0 } #shop { width: 100%; justify-content: center; gap: 4px; padding: 6px 6px calc(6px + var(--sb)); border-radius: var(--r) var(--r) 0 0 } .slot { flex: 1 1 0; width: auto; max-width: 70px; height: 62px; font-size: 13px; padding-bottom: 4px } .slot img { width: 44px; height: 44px; margin-top: -4px } .slot kbd { display: none } #go { height: 50px; min-width: 190px; grid-auto-flow: column; align-items: center; gap: 9px } #go small { font-size: 12px }
+  #shop.many .slot { font-size: 11.5px } #shop.many .slot img { width: 36px; height: 36px } #toast { bottom: calc(142px + var(--sb)) } #note { top: calc(94px + var(--st)); font-size: 15px; padding: 8px 36px 9px 13px } .win h2 { font-size: 26px } .ab { gap: 9px } .ab button { padding: 11px 12px 13px } .ab i { font-size: 34px } .ab b { font-size: 16px } .ab span { font-size: 14px } #title p { font-size: 16px } #fine { display: none } #title #play { min-width: 230px } #say { font-size: 17px }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) { .chip, .tool { height: 34px } .tool { width: 34px } #month { min-height: 34px; flex-direction: row; align-items: center; gap: 9px; padding: 0 11px } #dock { padding-bottom: calc(5px + var(--sb)) } #shop { padding: 4px; gap: 4px } .slot { width: 50px; height: 50px; font-size: 12px; padding-bottom: 3px } .slot img { width: 36px; height: 36px; margin-top: -4px } .slot kbd { display: none } #go { height: 56px; min-width: 104px; font-size: 14.5px } #go small { display: none } #note { top: calc(46px + var(--st)); font-size: 14px } #toast { bottom: calc(70px + var(--sb)) } #title { padding-bottom: calc(8px + var(--sb)); gap: 7px } #title p, #fine { display: none } #title .pair { position: absolute; right: 14px; bottom: 8px } #title #play { min-height: 48px } }
+@media (hover: none) { .slot kbd { display: none } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; transition-duration: .01s !important } }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="The cancel page. Click to send the button somewhere, or use the arrow keys."></canvas>
+
+<div id="hud" hidden>
+  <div class="row">
+    <div class="chip box" id="money" title="Money"><i class="coin"></i><b>0</b></div>
+    <div class="chip box" id="gone" title="How many people found the button"><svg class="xx" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="4" fill="none"/></svg><b>0/10</b><span>cancelled</span></div>
+  </div>
+  <div class="chip box" id="month"><b></b><div id="coming"></div></div>
+  <div class="row">
+    <button class="tool box" id="speed" title="Speed (F)" aria-label="Speed">1×</button>
+    <button class="tool box" id="mute" title="Sound (M)" aria-label="Sound"></button>
+    <button class="tool box" id="pause" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+  </div>
+</div>
+
+<div id="dock" class="away">
+  <div id="shop" class="box" role="toolbar" aria-label="Things to build"></div>
+  <button id="go" class="b"><span></span><small></small></button>
+</div>
+
+<div id="note" class="box" role="status" hidden><span></span><button aria-label="Close">×</button></div>
+<div id="tip" class="box" hidden></div>
+<div id="card" class="box" hidden></div>
+<div id="toast" class="box" role="status"></div>
+<div id="shout" aria-hidden="true"></div>
+<div id="say" class="box" role="status" hidden></div>
+<div id="muts" aria-hidden="true"></div>
+
+<div id="title" hidden><claude-share id="share"></claude-share>
+  <p>Tower defense where you protect the Cancel button.<br>The towers are pop-ups. The button has legs.</p>
+  <button class="b" id="play">Start free trial</button>
+  <div class="pair"><button class="b two" id="fresh" hidden>Start over</button><button class="b two" id="renew">Auto-renew</button></div>
+  <p id="fine">* Terms apply.</p>
+</div>
+<div id="over" hidden></div>
+<div id="year" hidden><b></b><span></span></div>
+<div id="load"><i></i><p>Loading your freedom</p></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

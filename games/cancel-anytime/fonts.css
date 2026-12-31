@@ -1,0 +1,16 @@
+@font-face { font-family: Pixel; font-weight: 400 700; src: url(fonts/jersey-10-latin-400-normal.woff2) format("woff2"); font-display: block; size-adjust: 132% }
+@font-face { font-family: Comic; font-weight: 400; src: url(fonts/comic-relief-latin-400-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Comic; font-weight: 700; src: url(fonts/comic-relief-latin-700-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Times; font-weight: 400; src: url(fonts/tinos-latin-400-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Times; font-weight: 700; src: url(fonts/tinos-latin-700-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Round; font-weight: 400 900; src: url(fonts/varela-round-latin-400-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Flat; font-weight: 300; src: url(fonts/lato-latin-300-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Flat; font-weight: 400; src: url(fonts/lato-latin-400-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Flat; font-weight: 700 900; src: url(fonts/lato-latin-900-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Chub; font-weight: 400 900; src: url(fonts/caprasimo-latin-400-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Geo; font-weight: 500; src: url(fonts/outfit-latin-500-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Geo; font-weight: 700 800; src: url(fonts/outfit-latin-800-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Geo; font-weight: 900; src: url(fonts/outfit-latin-900-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Thin; font-style: italic; font-weight: 400; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Inter; font-weight: 700 900; src: url(fonts/inter-latin-700-normal.woff2) format("woff2"); font-display: block }

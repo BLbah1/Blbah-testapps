@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beware of the Teapot</title>
+<meta name="claude:search" content="A tower defense game set on a kitchen table at night. The towers are harmless kitchen things, and the player holds the lamp: a teapot casts an elephant, scissors cast a crocodile, a spoon casts a cobra. Move the light to swing the shadow beasts onto ants, beetles, moths and mice before they carry off the dessert. Five story nights and an endless mode, 3D, mouse or touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face { font-family: Sign; src: url(fonts/gravitas-one-latin-400-normal.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Pen; src: url(fonts/nanum-pen-script-latin-400-normal.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Label; font-weight: 500; src: url(fonts/libre-franklin-latin-500-normal.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Label; font-weight: 700; src: url(fonts/libre-franklin-latin-700-normal.woff2) format("woff2"); font-display: swap }
+:root {
+  color-scheme: dark;
+  --night: #120a1a; --ink: #1d1230; --cobalt: #21439a; --cobalt-deep: #14265c; --enamel: #f7f0e1; --enamel-low: #e4d9c2; --tomato: #cf3a2b; --mustard: #e2a72a; --paper: #fbf3dc; --wood: #a56e40;
+  --sign: Sign, "Playfair Display", Georgia, serif; --label: Label, "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif; --pen: Pen, "Segoe Print", "Bradley Hand", cursive;
+  --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px);
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night) }
+body { font: 500 15px/1.4 var(--label); color: var(--ink); user-select: none; -webkit-user-select: none; touch-action: none; overscroll-behavior: none }
+#table { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: none; outline: none }
+#table.hand { cursor: pointer } #table.arrow { cursor: default }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation }
+button:focus-visible, #table:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px }
+[hidden] { display: none !important }
+h1, h2, h3, p { margin: 0 }
+
+/* enamel: white plates with a cobalt rim, cobalt plates for things you press */
+.plate { background: linear-gradient(172deg, #fffdf7, var(--enamel) 45%, var(--enamel-low)); border: 3px solid var(--cobalt); border-radius: 13px; color: var(--cobalt); box-shadow: inset 0 0 0 2px #fffa, 0 2px 0 var(--cobalt-deep), 0 8px 18px #05020a80 }
+.press { background: linear-gradient(172deg, #3d66c4, var(--cobalt) 50%, #1a377f); color: #fff8e8; border: 3px solid var(--enamel); border-radius: 13px; font-weight: 700; min-height: 46px; padding: 8px 18px; box-shadow: 0 0 0 2px var(--cobalt-deep), 0 4px 0 1px #0c1840, 0 10px 18px #05020a80; transition: transform .08s, box-shadow .08s, filter .15s }
+.press:hover { filter: brightness(1.12) } .press:active { transform: translateY(3px); box-shadow: 0 0 0 2px var(--cobalt-deep), 0 1px 0 1px #0c1840, 0 4px 8px #05020a80 }
+.press:disabled { filter: grayscale(.75) brightness(.82); cursor: default; transform: none }
+.press.red { background: linear-gradient(172deg, #ea5a45, var(--tomato) 50%, #a92a1f); box-shadow: 0 0 0 2px #7a1c15, 0 4px 0 1px #54110d, 0 10px 18px #05020a80 }
+.press.quiet { background: linear-gradient(172deg, #fffdf7, var(--enamel) 45%, var(--enamel-low)); color: var(--cobalt); border-color: var(--cobalt); box-shadow: 0 3px 0 var(--cobalt-deep), 0 8px 16px #05020a70 }
+.num { font-family: var(--sign); font-weight: 400; letter-spacing: .01em }
+.cube { display: inline-block; width: .82em; height: .82em; vertical-align: -.06em; background: linear-gradient(135deg, #fff 0 48%, #e5d7bf 52%); border: 1.5px solid currentColor; border-radius: 3px; transform: rotate(-8deg) }
+
+/* top of the table */
+#hud { position: fixed; inset: calc(10px + var(--st)) calc(12px + var(--sr)) auto calc(12px + var(--sl)); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none }
+#hud > * { pointer-events: auto } .row { display: flex; gap: 8px; align-items: center }
+.count { flex: none; height: 46px; padding: 0 13px 0 8px; display: flex; align-items: center; gap: 7px; font-size: 22px; line-height: 1 }
+.count img { width: 34px; height: 34px; margin: -4px 0 } .count .cube { font-size: 22px; margin: 0 3px 0 5px } .count.bump { animation: bump .22s }
+#plateLeft em { font: 700 13px/1 var(--label); color: var(--tomato); animation: point .5s infinite alternate; margin-left: 2px }
+.count.low { border-color: var(--tomato); color: var(--tomato) }
+#hours { height: 46px; padding: 0 14px; display: flex; align-items: center; gap: 11px } #hours b { font-size: 19px; line-height: 1; white-space: nowrap } #hours span { font-size: 13px; white-space: nowrap; font-weight: 700 } #hours i { font-style: normal }
+#dial { width: 32px; height: 32px; flex: none }
+.tool { width: 46px; height: 46px; display: grid; place-items: center } .tool svg { width: 22px; height: 22px } .tool.num { font-size: 17px }
+@keyframes bump { 40% { transform: scale(1.1) } }
+
+/* the cutlery drawer */
+#dock { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 12px; max-width: 100%; padding: 0 calc(10px + var(--sr)) 0 calc(10px + var(--sl)); pointer-events: none; transition: transform .3s cubic-bezier(.2,.8,.3,1) } #dock > * { pointer-events: auto }
+#drawer { display: flex; gap: 6px; padding: 9px 10px calc(9px + var(--sb)); border-radius: 15px 15px 0 0; background: repeating-linear-gradient(91deg, #0000 0 9px, #3a1d0d1c 9px 10px, #0000 10px 23px, #3a1d0d14 23px 26px), linear-gradient(#bb8450, #8f5d36); box-shadow: inset 0 2px 0 #e6b98499, inset 0 0 0 2px #5f3a1f80, 0 -4px 22px #05020a80 }
+.slot { position: relative; width: 78px; height: 84px; border-radius: 9px; background: linear-gradient(#a87a50, #d5ad7d 26%, #dfbb8d); box-shadow: inset 0 5px 9px #3a1d0db0, inset 0 -1px 0 #f7dcb390, 0 1px 0 #e6b98470; display: grid; justify-items: center; align-content: start; transition: filter .15s, transform .12s }
+.slot img { width: 66px; height: 66px; margin-top: -3px; pointer-events: none; filter: drop-shadow(2px 5px 3px #3a1d0d80); transition: transform .16s cubic-bezier(.3,1.6,.5,1) } .slot:hover img, .slot.on img { transform: translateY(-7px) scale(1.09) }
+.slot .price { position: absolute; bottom: 5px; padding: 3px 8px 3px 6px; border-radius: 7px; font-size: 14.5px; line-height: 1.1; background: var(--enamel); color: var(--cobalt); border: 2px solid var(--cobalt); display: flex; gap: 4px; align-items: center } .slot .price .cube { font-size: 13px; border-width: 1.3px }
+.slot.poor img { filter: grayscale(.7) brightness(.75) } .slot.poor .price { color: #8d3a30; border-color: #a4564c; background: #e4d6c1 }
+.slot.on { box-shadow: inset 0 0 0 3px var(--mustard), inset 0 5px 9px #3a1d0db0 } .slot .key { position: absolute; top: 4px; left: 6px; font-size: 11.5px; font-weight: 700; color: #5a351ccc }
+.slot.point::after { content: ""; position: absolute; inset: -5px; border-radius: 13px; border: 4px solid var(--mustard); animation: point 1s infinite alternate }
+@keyframes point { from { opacity: .25 } to { opacity: 1 } }
+#go { margin-bottom: calc(12px + var(--sb)); padding: 9px 18px 10px; min-height: 66px; white-space: nowrap; font-size: 17px; display: grid; gap: 4px; justify-items: center } #go.point { animation: throb 1s infinite alternate } @keyframes throb { to { transform: translateY(-4px); filter: brightness(1.2) } }
+#next { display: flex; gap: 9px; font-size: 13.5px; font-weight: 700 } #next span { display: flex; align-items: center; gap: 2px } #next img { width: 34px; height: 34px; margin: -8px 0 }
+#dock.away { transform: translate(-50%, 115%) }
+
+/* cards */
+.card { position: fixed; z-index: 5; width: 272px; padding: 12px 14px 14px } .card h3 { font: 400 20px/1.1 var(--sign) } .card p { color: #3a2e55; margin-top: 5px; font-size: 14.5px; line-height: 1.36 } .card p b { color: var(--cobalt) }
+#tip { pointer-events: none } #info .row { margin-top: 11px; flex-wrap: wrap } #info .press { flex: 1 1 auto; min-height: 44px; padding: 5px 11px; font-size: 14.5px; white-space: nowrap } .pips { float: right; display: flex; gap: 4px; padding-top: 5px } .pips i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--cobalt) } .pips i.on { background: var(--cobalt) }
+
+/* a strip of paper with a pen note on it */
+#note { position: fixed; left: 14px; right: 14px; margin: 0 auto; width: fit-content; top: calc(68px + var(--st)); transform: rotate(-.6deg); max-width: min(540px, calc(100vw - 28px)); padding: 9px 40px 10px 18px; background: var(--paper); color: #2a2144; font: 25px/1.04 var(--pen); box-shadow: 0 7px 16px #05020a80; clip-path: polygon(0 3%, 2% 0, 99% 1%, 100% 5%, 99.4% 97%, 97% 100%, 1% 99%, .6% 60%); display: flex; gap: 12px; align-items: center; z-index: 4 }
+#note img { width: 54px; height: 54px; flex: none; margin: -4px 0 } #note b { font-weight: 400; color: var(--tomato) } #note button { position: absolute; right: 4px; top: 2px; width: 36px; height: 36px; font: 26px/1 var(--pen); color: #7a6f92 }
+#shout { position: fixed; z-index: 4; left: 0; top: 0; pointer-events: none; font: 400 30px/1 var(--sign); color: #fff3d6; white-space: nowrap; text-shadow: 0 2px 0 #7a1c15, 0 0 2px #7a1c15, 2px 0 0 #7a1c15, -2px 0 0 #7a1c15, 0 -2px 0 #7a1c15, 0 5px 14px #000a; will-change: transform; opacity: 0 }
+#toast { position: fixed; left: 50%; bottom: calc(118px + var(--sb)); transform: translateX(-50%); padding: 8px 15px; font-weight: 700; font-size: 14.5px; pointer-events: none; opacity: 0; transition: opacity .2s; white-space: nowrap; z-index: 6 } #toast.on { opacity: 1 }
+
+/* full screens */
+.screen { position: fixed; inset: 0; z-index: 10; display: grid; place-items: safe center; padding: calc(18px + var(--st)) calc(18px + var(--sr)) calc(18px + var(--sb)) calc(18px + var(--sl)); overflow: auto; touch-action: pan-y; animation: fade .3s } @keyframes fade { from { opacity: 0 } }
+.veil { background: #0d0714b8 } .veil.dawn { background: #5a2a1a2e } .sheet { width: min(440px, 100%); padding: 24px 26px 26px; display: grid; gap: 14px } .sheet h2 { font: 400 32px/1.05 var(--sign) } .sheet p { color: #3a2e55; font-size: 16px } .sheet .press { width: 100%; font-size: 16.5px }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px } .facts div { font-size: 13px; line-height: 1.25; color: #3a2e55 } .facts b { display: block; font: 400 28px/1.1 var(--sign); color: var(--cobalt) }
+#who { max-height: 38vh; overflow: auto; display: grid; gap: 9px; touch-action: pan-y } #who div { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; font-size: 14px; line-height: 1.3; color: #3a2e55 } #who img { width: 44px; height: 44px } #who b { color: var(--cobalt) }
+
+#share { position: absolute; top: calc(14px + var(--st)); right: calc(14px + var(--sr)); pointer-events: auto; --claude-color: #21439a; --claude-background: #f7f0e1; --claude-radius: 11px; --claude-height: 40px; --claude-font-family: Label, Arial, sans-serif } #title { place-items: end center; pointer-events: none; background: none } #title > div { pointer-events: auto; display: grid; justify-items: center; gap: 12px; padding-bottom: 2vh } #title .press { font-size: 18px; min-width: 250px; min-height: 54px } #title .pair { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center } #title .pair .press { min-width: 0; font-size: 15px; min-height: 46px }
+#title p { color: #ffe9c4; font: 26px/1.1 var(--pen); text-shadow: 0 1px 4px #000, 0 0 12px #000a; text-align: center; max-width: 32ch }
+
+/* the fridge door between nights */
+#fridge { background: radial-gradient(120% 90% at 22% 8%, #ffffff 0, #ffffff00 42%), linear-gradient(96deg, #aebfb6 0, #d5dfd4 5%, #e4e9dc 40%, #d3dcd0 82%, #9fb0a7 100%); }
+#fridge::before { content: ""; position: absolute; left: calc(16px + var(--sl)); top: 22%; width: 20px; height: 44%; border-radius: 11px; background: linear-gradient(90deg, #6d7780, #f4f7f8 34%, #aab3ba 62%, #59626b); box-shadow: 5px 8px 14px #22302b66 } 
+.door { width: min(980px, 100%); padding-left: 34px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px 48px; align-items: center } .door.one { grid-template-columns: minmax(0, 520px); justify-content: center }
+.letter { position: relative; background: linear-gradient(#0000 0 31px, #7fa3c94d 31px 32px) 0 1px / 100% 32px, #fdf6e0; color: #26204a; padding: 40px 28px 26px 34px; font: 29px/32px var(--pen); transform: rotate(-1.6deg); box-shadow: 0 1px 0 #fff, 3px 12px 22px #22302b59 } .letter p + p { margin-top: 32px }
+.letter::before { content: ""; position: absolute; left: 50%; top: -13px; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ff9c87, var(--tomato) 45%, #8d2118); box-shadow: 2px 6px 8px #22302b80 }
+.left { display: grid; gap: 26px } .left:empty { display: none }
+.menu { position: relative; justify-self: center; width: min(300px, 100%); background: #dfeaf2; color: #26204a; padding: 30px 30px 24px; font: 31px/36px var(--pen); transform: rotate(2.2deg); box-shadow: 0 1px 0 #fff, 3px 12px 22px #22302b59 } .menu::before { content: ""; position: absolute; left: 50%; top: -12px; width: 74px; height: 25px; margin-left: -37px; background: #f3e3a6cc; transform: rotate(-3deg); box-shadow: 0 1px 3px #22302b40 } .menu p { font-size: 25px; color: #5b6f8f } .menu ol { margin: 0; padding: 0; list-style: none } .menu li { position: relative; width: max-content } .menu .done { color: #6d7f9b } .menu .done::after { content: ""; position: absolute; left: -7px; right: -9px; top: 47%; height: 3px; border-radius: 3px; background: var(--tomato); transform: rotate(-2.5deg) } .menu .now::before { content: ""; position: absolute; inset: 1px -17px 3px -15px; border: 3px solid var(--tomato); border-radius: 48% 52% 50% 50% / 60% 48% 55% 50%; transform: rotate(-1.5deg) }
+.menu.slim { width: auto; padding: 22px 22px 14px; justify-self: stretch; font-size: 26px; line-height: 30px } .menu.slim p { font-size: 22px } .menu.slim ol { display: flex; flex-wrap: wrap; gap: 2px 28px }
+.pick h2 { font: 400 25px/1.15 var(--sign); color: var(--cobalt); margin-bottom: 14px } .magnets { display: grid; gap: 12px } .magnet { display: grid; grid-template-columns: 62px 1fr; gap: 13px; align-items: center; text-align: left; padding: 10px 14px 10px 10px; width: 100% } .magnet svg { width: 62px; height: 62px } .magnet b { display: block; font: 400 18.5px/1.15 var(--sign) } .magnet span { font-size: 14.5px; line-height: 1.32; color: #3a2e55; display: block; margin-top: 3px } .magnet[aria-pressed=true] { outline: 4px solid var(--mustard); outline-offset: 2px }
+.door .press { font-size: 18px; min-height: 54px; min-width: 200px } .door .end { grid-column: 1 / -1; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap }
+.stuck { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap } .stuck svg { width: 34px; height: 34px }
+
+#load { background: var(--night); color: #ffe9c4; font: 28px/1.2 var(--pen); z-index: 20 }
+#load.gone { opacity: 0; transition: opacity .5s; pointer-events: none }
+
+@media (max-width: 760px) {
+  #hud { inset: calc(8px + var(--st)) calc(8px + var(--sr)) auto calc(8px + var(--sl)); gap: 5px } #hud .row { gap: 5px } .count { height: 42px; font-size: 18px; padding: 0 9px 0 5px; gap: 4px } .count img { width: 29px; height: 29px } #hours { height: 42px; padding: 0 9px; gap: 7px } #hours b { font-size: 15px } #hours span { font-size: 11.5px } #dial { width: 26px; height: 26px } .tool { width: 42px; height: 42px }
+  #dock { gap: 0; flex-direction: column-reverse; align-items: center; width: 100%; padding: 0 } #drawer { width: 100%; justify-content: center; border-radius: 13px 13px 0 0; gap: 4px; padding: 7px 6px calc(7px + var(--sb)) } .slot { width: auto; flex: 1 1 0; max-width: 82px; height: 72px } .slot img { width: 50px; height: 50px } .slot .price { font-size: 12.5px; padding: 2px 5px; bottom: 4px } .slot .price .cube { font-size: 11px } .slot .key { display: none }
+  #go { margin-bottom: 8px; min-height: 54px; padding: 6px 16px 7px; font-size: 15.5px } #note { font-size: 22px; top: calc(58px + var(--st)); padding: 7px 36px 8px 13px } #note img { width: 44px; height: 44px } #toast { bottom: calc(148px + var(--sb)) }
+  .door { grid-template-columns: minmax(0, 1fr); padding-left: 30px; gap: 24px } #fridge::before { left: 6px; width: 15px } .letter { font-size: 25px; line-height: 29px; background-size: 100% 29px; background-image: linear-gradient(#0000 0 28px, #7fa3c94d 28px 29px); padding: 34px 20px 20px 24px } .letter p + p { margin-top: 29px } .menu.slim { display: none } #title p { font-size: 23px }
+}
+@media (max-width: 560px) { #hours b { display: none } #hours span { font-size: 13.5px } #hours span i { display: none } }
+@media (max-width: 430px) { #mute { display: none } #hours { padding: 0 8px } }
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  #hud { inset: calc(6px + var(--st)) calc(92px + var(--sr)) auto calc(8px + var(--sl)) } .count, #hours, .tool { height: 38px } .tool { width: 38px } .count { font-size: 17px } #hours b { font-size: 15px } #hours span { display: none }
+  #dock { left: auto; right: 0; top: 0; bottom: 0; transform: none; width: auto; flex-direction: row-reverse; align-items: flex-end; padding: 0; gap: 10px } #dock.away { transform: translateX(110%) } #drawer { flex-direction: column; height: 100%; width: calc(82px + var(--sr)); border-radius: 13px 0 0 13px; gap: 3px; padding: 6px calc(6px + var(--sr)) 6px 6px; justify-content: center } .slot { width: 100%; max-width: none; height: auto; flex: 1 1 0; max-height: 64px; grid-template-columns: 1fr; } .slot img { width: 40px; height: 40px; margin: 0 0 0 -26px } .slot .price { bottom: auto; top: 50%; transform: translateY(-50%); right: 3px; font-size: 11.5px; padding: 1px 4px } .slot .price .cube { display: none } .slot .key { display: none }
+  #go { min-height: 46px; font-size: 14px; margin-bottom: calc(8px + var(--sb)); padding: 4px 12px } #note { top: calc(50px + var(--st)); right: calc(100px + var(--sr)); font-size: 20px } #toast { bottom: 12px } #title p { display: none } #title > div { grid-auto-flow: column; padding-bottom: 0 } #title .press { min-width: 0 }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body>
+<canvas id="table" tabindex="0" aria-label="The kitchen table. Move the lamp with the pointer or the arrow keys."></canvas>
+
+<div id="hud" hidden>
+  <div class="row">
+    <div class="count plate num" id="sugar" title="Sugar to spend"><i class="cube"></i><span>0</span></div>
+    <div class="count plate num" id="plateLeft" title="Dessert left on the plate"><img alt=""><span>10</span><em hidden></em></div>
+  </div>
+  <div class="plate" id="hours"><svg id="dial" viewBox="-16 -16 32 32" aria-hidden="true"></svg><b class="num"></b><span></span></div>
+  <div class="row">
+    <button class="tool plate num" id="speed" title="Speed (F)" aria-label="Speed">1×</button>
+    <button class="tool plate" id="mute" title="Sound (M)" aria-label="Sound"></button>
+    <button class="tool plate" id="pause" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 22 22" fill="currentColor"><rect x="4" y="3" width="5" height="16" rx="1.5"/><rect x="13" y="3" width="5" height="16" rx="1.5"/></svg></button>
+  </div>
+</div>
+
+<div id="dock" class="away">
+  <div id="drawer" role="toolbar" aria-label="Kitchen drawer"></div>
+  <button id="go" class="press red"><span></span><div id="next"></div></button>
+</div>
+
+<div id="tip" class="card plate" hidden></div>
+<div id="info" class="card plate" hidden></div>
+<div id="note" role="status" hidden><img alt="" hidden><span></span><button aria-label="Close">×</button></div>
+<div id="shout" aria-hidden="true"></div>
+<div id="toast" class="plate" role="status"></div>
+
+<div id="title" class="screen" hidden><claude-share id="share"></claude-share><div>
+  <p>The teapot is harmless.<br>Its shadow is not.</p>
+  <button class="press red" id="play">Start</button>
+  <div class="pair"><button class="press quiet" id="fresh" hidden>Start over</button><button class="press quiet" id="insomnia">Insomnia</button></div>
+</div></div>
+<div id="fridge" class="screen" hidden></div>
+<div id="sheet" class="screen veil" hidden></div>
+<div id="load" class="screen"><p>Turning the lamp on</p></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

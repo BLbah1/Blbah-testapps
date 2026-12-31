@@ -1,0 +1,2 @@
+// numbers made by the drawing scripts
+export default {"cols": 8, "rows": 5, "at": {"pillow1": 0, "yarn1": 1, "sheep1": 2, "cat1": 3, "book1": 4, "lamp1": 5, "pillow2": 6, "yarn2": 7, "sheep2": 8, "cat2": 9, "book2": 10, "lamp2": 11, "pillow3": 12, "yarn3": 13, "sheep3": 14, "cat3": 15, "book3": 16, "lamp3": 17, "pillow4": 18, "yarn4": 19, "sheep4": 20, "cat4": 21, "book4": 22, "lamp4": 23, "c_twin": 24, "c_beep": 25, "c_pocket": 26, "c_cuckoo": 27, "c_wrist": 28, "c_egg": 29, "c_sand": 30, "c_grand": 31, "z": 32, "z5": 33, "nod": 34, "nods": 35, "eight": 36, "bird": 37}};

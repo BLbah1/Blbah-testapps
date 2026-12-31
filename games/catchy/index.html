@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catchy</title>
+<meta name="claude:search" content="Catchy is a playable toy for a reverse tower defense game where you are the song stuck in someone's head. Plan the attack on a beat maker: worms march through the head on the steps you light, past chewing-gum jaws that bite on their own beat. Bright yellow and blue cartoon look, with sound. Also called a rhythm tower offense prototype.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="w1 world" id="catchy-idea"><div class="in">
+<h2>Catchy</h2>
+<p class="hook">You know when a song gets stuck in your head? You’re the song.</p>
+<div class="toy" id="catchy">
+<canvas id="c-cv" style="aspect-ratio:720/440" role="img" aria-label="Worms marching through a man’s head to the beat, past a set of chewing-gum jaws"></canvas>
+<div class="panel"><p class="say" id="c-say" aria-live="polite"></p><div id="c-seq"></div>
+<div class="bar"><button type="button" class="go" id="c-play" aria-pressed="false">Play</button><button type="button" id="c-clear">Clear</button><button type="button" id="c-mute">Sound on</button><button type="button" id="c-over" hidden>Start over</button></div></div>
+</div>
+<div class="pitch">
+<div><h3>You and them</h3><p>You’re a tune, marching into someone’s head as a band of worms. They fight back with what people really use: chewing gum, another song, mental maths, wondering if the door is locked. Gum is not a joke, <a href="https://archive.reading.ac.uk/news-events/2015/April/pr631000.html">a study found</a> people heard the song a third less.</p></div>
+<div><h3>The trick only this game has</h3><p>The screen where you plan the attack is a beat maker. The order of your soldiers is the rhythm you hear. The defences bite in rhythm too, so you win by playing in their gaps, and a winning attack sounds good because it completes their beat. It keeps looping while you change it, so you’re never just watching.</p></div>
+<div><h3>Getting stronger</h3><p>Every head teaches you an instrument. You start as one small tick and end as a full band, so you can hear how strong you are. The heads learn too: repeat a beat and they get used to it.</p></div>
+<div><h3>The story</h3><p>When someone hums you, the person beside them catches you. That’s how you travel: a bus driver, a librarian, a metal fan, a whole stadium. First nobody can stand you. Then everybody loves you. Then everybody is sick of you.</p></div>
+<div><h3>How it ends</h3><p>The last head belongs to the person who wrote you, years ago, and never finished you. There are no defences in there, only your tune with its last notes missing. You write them. Then the credits play every beat you won with, in order, as one song.</p></div>
+<div><h3>What worries me</h3><p>If the sound isn’t excellent, nothing else matters, so I’d build one head with one great song before anything else. Closest games: Patapon commands an army with drums, and in <a href="https://store.steampowered.com/app/4100400/Groove/_Defense">Groove Defense</a>, <a href="https://store.steampowered.com/app/1561030/Rhythm_Towers/">Rhythm Towers</a> and <a href="https://foonghost.itch.io/beatdown-path">Beatdown Path</a> your towers play the music. I found nobody who gives the music to the attackers.</p></div>
+</div></div></section>
+
+<script src="lib.js"></script>
+<script src="catchy.js"></script>
+<script>
+try { Catchy.mount(); } catch (e) { console.error(e); }
+</script>
+</body>
+</html>
